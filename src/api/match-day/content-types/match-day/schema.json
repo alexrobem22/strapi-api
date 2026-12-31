@@ -1,0 +1,74 @@
+{
+  "kind": "collectionType",
+  "collectionName": "match_days",
+  "info": {
+    "singularName": "match-day",
+    "pluralName": "match-days",
+    "displayName": "MatchDay"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "date": {
+      "type": "date",
+      "required": true
+    },
+    "refereeCode": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "teamAName": {
+      "type": "string",
+      "required": true
+    },
+    "teamAColor": {
+      "type": "string",
+      "default": "#111111"
+    },
+    "teamBName": {
+      "type": "string",
+      "required": true
+    },
+    "teamBColor": {
+      "type": "string",
+      "default": "#16a34a"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["open", "finished"],
+      "default": "open",
+      "required": true
+    },
+    "pelada": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::pelada.pelada",
+      "inversedBy": "matchDays"
+    },
+    "goalkeeperA": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::player.player"
+    },
+    "goalkeeperB": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::player.player"
+    },
+    "rosters": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::match-roster.match-roster",
+      "mappedBy": "matchDay"
+    },
+    "events": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::match-event.match-event",
+      "mappedBy": "matchDay"
+    }
+  }
+}

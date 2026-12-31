@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "match_events",
+  "info": {
+    "singularName": "match-event",
+    "pluralName": "match-events",
+    "displayName": "MatchEvent"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "scoringTeam": {
+      "type": "enumeration",
+      "enum": ["A", "B"],
+      "required": true
+    },
+    "matchDay": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::match-day.match-day",
+      "inversedBy": "events"
+    },
+    "scorer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::player.player"
+    },
+    "assistBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::player.player"
+    },
+    "concededByGoalkeeper": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::player.player"
+    }
+  }
+}

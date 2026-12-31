@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "match_rosters",
+  "info": {
+    "singularName": "match-roster",
+    "pluralName": "match-rosters",
+    "displayName": "MatchRoster"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "team": {
+      "type": "enumeration",
+      "enum": ["A", "B"],
+      "required": true
+    },
+    "matchDay": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::match-day.match-day",
+      "inversedBy": "rosters"
+    },
+    "player": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::player.player"
+    }
+  }
+}

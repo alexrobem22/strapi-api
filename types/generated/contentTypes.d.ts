@@ -498,6 +498,211 @@ export interface ApiCategorieCategorie extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiMatchDayMatchDay extends Struct.CollectionTypeSchema {
+  collectionName: 'match_days';
+  info: {
+    displayName: 'MatchDay';
+    pluralName: 'match-days';
+    singularName: 'match-day';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    date: Schema.Attribute.Date & Schema.Attribute.Required;
+    events: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::match-event.match-event'
+    >;
+    goalkeeperA: Schema.Attribute.Relation<'manyToOne', 'api::player.player'>;
+    goalkeeperB: Schema.Attribute.Relation<'manyToOne', 'api::player.player'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::match-day.match-day'
+    > &
+      Schema.Attribute.Private;
+    pelada: Schema.Attribute.Relation<'manyToOne', 'api::pelada.pelada'>;
+    publishedAt: Schema.Attribute.DateTime;
+    refereeCode: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    rosters: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::match-roster.match-roster'
+    >;
+    status: Schema.Attribute.Enumeration<['open', 'finished']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'open'>;
+    teamAColor: Schema.Attribute.String & Schema.Attribute.DefaultTo<'#111111'>;
+    teamAName: Schema.Attribute.String & Schema.Attribute.Required;
+    teamBColor: Schema.Attribute.String & Schema.Attribute.DefaultTo<'#16a34a'>;
+    teamBName: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiMatchEventMatchEvent extends Struct.CollectionTypeSchema {
+  collectionName: 'match_events';
+  info: {
+    displayName: 'MatchEvent';
+    pluralName: 'match-events';
+    singularName: 'match-event';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    assistBy: Schema.Attribute.Relation<'manyToOne', 'api::player.player'>;
+    concededByGoalkeeper: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::player.player'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::match-event.match-event'
+    > &
+      Schema.Attribute.Private;
+    matchDay: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::match-day.match-day'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    scorer: Schema.Attribute.Relation<'manyToOne', 'api::player.player'>;
+    scoringTeam: Schema.Attribute.Enumeration<['A', 'B']> &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiMatchRosterMatchRoster extends Struct.CollectionTypeSchema {
+  collectionName: 'match_rosters';
+  info: {
+    displayName: 'MatchRoster';
+    pluralName: 'match-rosters';
+    singularName: 'match-roster';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::match-roster.match-roster'
+    > &
+      Schema.Attribute.Private;
+    matchDay: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::match-day.match-day'
+    >;
+    player: Schema.Attribute.Relation<'manyToOne', 'api::player.player'>;
+    publishedAt: Schema.Attribute.DateTime;
+    team: Schema.Attribute.Enumeration<['A', 'B']> & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPeladaPelada extends Struct.CollectionTypeSchema {
+  collectionName: 'peladas';
+  info: {
+    displayName: 'Pelada';
+    pluralName: 'peladas';
+    singularName: 'pelada';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    adminCode: Schema.Attribute.String & Schema.Attribute.Required;
+    adminName: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    dayOfWeek: Schema.Attribute.Enumeration<
+      ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado', 'domingo']
+    > &
+      Schema.Attribute.DefaultTo<'sexta'>;
+    endTime: Schema.Attribute.String & Schema.Attribute.DefaultTo<'22:00'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::pelada.pelada'
+    > &
+      Schema.Attribute.Private;
+    matchDays: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::match-day.match-day'
+    >;
+    mode: Schema.Attribute.Enumeration<['sorteio', 'fixo']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'sorteio'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    players: Schema.Attribute.Relation<'oneToMany', 'api::player.player'>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
+    startTime: Schema.Attribute.String & Schema.Attribute.DefaultTo<'20:00'>;
+    trackAssists: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPlayerPlayer extends Struct.CollectionTypeSchema {
+  collectionName: 'players';
+  info: {
+    displayName: 'Player';
+    pluralName: 'players';
+    singularName: 'player';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    fixedTeam: Schema.Attribute.Enumeration<['none', 'A', 'B']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'none'>;
+    isGoalkeeper: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::player.player'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    pelada: Schema.Attribute.Relation<'manyToOne', 'api::pelada.pelada'>;
+    publishedAt: Schema.Attribute.DateTime;
+    shirtNumber: Schema.Attribute.Integer;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiPostPost extends Struct.CollectionTypeSchema {
   collectionName: 'posts';
   info: {
@@ -1045,6 +1250,11 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::author.author': ApiAuthorAuthor;
       'api::categorie.categorie': ApiCategorieCategorie;
+      'api::match-day.match-day': ApiMatchDayMatchDay;
+      'api::match-event.match-event': ApiMatchEventMatchEvent;
+      'api::match-roster.match-roster': ApiMatchRosterMatchRoster;
+      'api::pelada.pelada': ApiPeladaPelada;
+      'api::player.player': ApiPlayerPlayer;
       'api::post.post': ApiPostPost;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

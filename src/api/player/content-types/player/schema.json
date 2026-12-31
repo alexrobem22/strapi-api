@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "players",
+  "info": {
+    "singularName": "player",
+    "pluralName": "players",
+    "displayName": "Player"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "shirtNumber": {
+      "type": "integer"
+    },
+    "isGoalkeeper": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "fixedTeam": {
+      "type": "enumeration",
+      "enum": ["none", "A", "B"],
+      "default": "none",
+      "required": true
+    },
+    "pelada": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::pelada.pelada",
+      "inversedBy": "players"
+    }
+  }
+}
