@@ -559,6 +559,7 @@ export interface ApiMatchEventMatchEvent extends Struct.CollectionTypeSchema {
   };
   attributes: {
     assistBy: Schema.Attribute.Relation<'manyToOne', 'api::player.player'>;
+    cardPlayer: Schema.Attribute.Relation<'manyToOne', 'api::player.player'>;
     concededByGoalkeeper: Schema.Attribute.Relation<
       'manyToOne',
       'api::player.player'
@@ -566,6 +567,11 @@ export interface ApiMatchEventMatchEvent extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    eventType: Schema.Attribute.Enumeration<
+      ['goal', 'yellow_card', 'red_card']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'goal'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',

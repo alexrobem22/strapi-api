@@ -11,6 +11,12 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "eventType": {
+      "type": "enumeration",
+      "enum": ["goal", "yellow_card", "red_card"],
+      "default": "goal",
+      "required": true
+    },
     "scoringTeam": {
       "type": "enumeration",
       "enum": ["A", "B"],
@@ -33,6 +39,11 @@
       "target": "api::player.player"
     },
     "concededByGoalkeeper": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::player.player"
+    },
+    "cardPlayer": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::player.player"
